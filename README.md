@@ -2,9 +2,8 @@
 
 A four-quadrant task board with drag-and-drop sorting, inline editing, deadline reminders, and estimated-vs-actual time comparison.
 
-默认语言为英文、默认配色为第 6 种青色，均可在页面右上角设置面板更改。
 
-Default language is **English** and the default theme is **teal** (the sixth swatch). Both can be changed any time in the settings panel (gear icon, top right).
+Default language is **English** and the default theme is **teal** . Both can be changed any time in the settings panel .
 
 ## Features
 
