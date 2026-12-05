@@ -1,6 +1,6 @@
 # TOX Task Board — Desktop App
 
-A Windows desktop version of the task board. It is fully standalone: **no WorkBuddy account, no cloud table, no internet required**. All data is saved to a local JSON file.
+A Windows desktop version of the task board. It is fully standalone: **no account, no cloud service, no internet required**. All data is saved to a local JSON file.
 
 ## Run the ready-made app
 

@@ -68,7 +68,7 @@ function createWindow() {
     }
   });
 
-  // Minimal app menu (no WorkBuddy-specific items)
+  // Minimal app menu
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: 'File', submenu: [
       { label: 'Open data file', click: () => { dialog.showMessageBox(win, { message: DATA_FILE }); } },

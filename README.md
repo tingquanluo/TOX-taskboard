@@ -18,8 +18,8 @@ Default language is **English** and the default theme is **teal** . Both can be 
 
 ## Files
 
-- `index.html` — the complete task board page (universal: cloud / local file / localStorage).
-- `database-schema.json` — field definitions for the WorkBuddy cloud table.
+- `index.html` — the complete task board page (universal: cloud-synced data layer / local file / localStorage).
+- `database-schema.json` — field definitions for the optional cloud data table.
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` — make it an installable offline PWA.
 - `desktop/` — Electron source for the standalone Windows app.
 
@@ -29,11 +29,11 @@ Default language is **English** and the default theme is **teal** . Both can be 
 
 | Environment | Storage used |
 |---|---|
-| **WorkBuddy** page | Cloud database table (multi-device) |
+| **Hosted page with a data-table SDK** | Cloud database table (multi-device) |
 | **Desktop app** (Electron) | Local JSON file `%APPDATA%\\tox-taskboard\\tasks.json` |
-| **Any browser / other web harness** (e.g. DeepSeek harness) | Browser `localStorage` |
+| **Any browser / HTML preview harness** (e.g. a DeepSeek-style harness) | Browser `localStorage` |
 
-So the same file can be opened in WorkBuddy, in a plain browser, or in any other HTML preview environment, and editing always persists somewhere sensible. You only need one copy.
+So the same file can be opened as a hosted page, in a plain browser, or in any other HTML preview environment, and editing always persists somewhere sensible. You only need one copy.
 
 ## Three ways to install / run
 
@@ -49,9 +49,9 @@ The repository root is a **progressive web app**: `manifest.webmanifest` + `sw.j
 2. Open the published URL in Chrome on Android.
 3. Tap the menu → **Add to Home screen / Install app**. It then opens full-screen with its own icon, like a native app, and keeps working offline.
 
-### 3. WorkBuddy data page (cloud)
+### 3. Cloud-synced page (optional)
 
-Open the page in your WorkBuddy library, or import it as a data page and bind it to a database with the fields in `database-schema.json`. When WorkBuddy injects its database SDK, the page automatically uses the cloud table and syncs across devices.
+If you run the page in an environment that injects a data-table SDK, it automatically uses that cloud table instead of localStorage and syncs across devices. Import the page, bind it to a table with the fields in `database-schema.json`, and nothing else is needed.
 
 ## License
 

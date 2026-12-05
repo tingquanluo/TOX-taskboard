@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html data-page-node-id="FVT9e3mLDEshDyatmmzbFD" data-dark="0" data-theme="blue" lang="zh-CN">
-<head data-page-node-id="WW0PefX78vSQMWhJUJp7t1">
-<meta data-page-node-id="zedolPpWQ2wLieB0Ej2WAM" charset="utf-8">
-<meta data-page-node-id="ckekMuYo2FalLFP4xe8msG" content="width=device-width, initial-scale=1" name="viewport">
-<title data-page-node-id="7cnOo6Q63LcrpvnsZVMmxS" data-pnid-children="KPpK5Kwn6ZsBQSDktil1lM">任务表</title>
+<html data-dark="0" data-theme="blue" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>任务表</title>
 <meta name="theme-color" content="#0d9488">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<style data-page-node-id="He3HSHrB5j7tA4Fn8W5gR2" data-pnid-children="G7frV4n6zsiFxWDUCLoi1g">
+<style>
   :root{
     --bg:#f5f7fb; --card:#fff; --ink:#202124; --sub:#5f6368; --line:#e3e6eb;
     --accent:#1a73e8; --accent2:#4285f4; --accent-soft:#e8f0fe;
@@ -220,135 +220,136 @@
     .coord-x-top{padding-left:38px}.coord-y-left{width:30px}}
 </style>
 </head>
-<body data-page-node-id="hxjntKwED8d2nfudzV3SKQ">
-<div data-page-node-id="StqJyXntxFKmYONlOIFHzr" class="wrap">
+<body>
+<div class="wrap">
 
-  <header data-page-node-id="hLC446PpQBUYLvO08PHK3z" class="hero">
-    <h1 data-page-node-id="JZVA2u89aPVS5zIu8jeCiG"><span data-page-node-id="3fXhus4h0Kket3LJboLpmE" data-i18n="pageTitle"><!--pnid:4DqcuDeUvRWUEGgrQh3pee-->任务表</span></h1>
-    <p data-page-node-id="GnjKhZpBpFPqOoYasXKDvI"><span data-page-node-id="JswSHMBGd0IGw2MJjgem1m" data-i18n="subtitle"><!--pnid:xtlqRLsTV2KFJm6ID8NfiK-->拖动任务卡片归类 · 点格子就能改 · 勾选随时取消 · 改动自动保存</span></p>
+  <header class="hero">
+    <h1><span data-i18n="pageTitle">任务表</span></h1>
+    <p><span data-i18n="subtitle">拖动任务卡片归类 · 点格子就能改 · 勾选随时取消 · 改动自动保存</span></p>
   </header>
 
-  <div data-page-node-id="bBbIG9DqAeX3wM3tmJLGOO" class="warn" id="noSdk" style="display:none"><span data-page-node-id="4NhXbnGU16aGIW3sBcApNu" data-i18n="noSdk"><!--pnid:7vzK4jrpocS4CSMvbTAEcX-->当前为静态预览，未连接云端数据。请在资料库中打开本页面即可编辑并自动保存。</span></div>
+  <div class="warn" id="noSdk" style="display:none"><span data-i18n="noSdk">当前为静态预览，未连接云端数据。请在资料库中打开本页面即可编辑并自动保存。</span></div>
 
-  <div data-page-node-id="hWPBjD9bIbkFceelBsgWUU" class="stats">
-    <div data-page-node-id="QnzeRvbfQjsTL5S3jA7hB2" class="stat"><div data-page-node-id="tUP4dejcHge7xDiUtmGCyv" class="num" data-sp-bindable="database" data-sp-database-id="Rs9ixmFl6FWjJuQfEontpq" id="statTotal"><!--pnid:bpXWwhVZqFdJtZtiUHzxD4-->0</div><div data-page-node-id="G2qtmEhl72JHLfsJjnMv4t" class="lbl"><span data-page-node-id="Ix7tcyuzQcaCt5Nv633nbG" data-i18n="allTasks" id="statTotalLbl"><!--pnid:flNRHaE1vGQeGTlYJZrxzQ-->全部任务</span></div></div>
-    <div data-page-node-id="LUT0ypEYxGgfg7bbpIG1za" class="stat done"><div data-page-node-id="wBoBvoZQ5tx7HXywl5ZelS" class="num" data-sp-bindable="database" data-sp-database-id="Rs9ixmFl6FWjJuQfEontpq" id="statDone"><!--pnid:ObeMIHscMnw0RInHnp7I2A-->0</div><div data-page-node-id="T0eISXPxlxP7JetufUipBG" class="lbl"><span data-page-node-id="H8QBx0WHYuwpg8uA89kLUx" data-i18n="done"><!--pnid:MULIxzrGjQXpUYbkAx7FEm-->已完成</span></div></div>
-    <div data-page-node-id="ooOCvY4hoxNOVCpdIYPR7c" class="stat rate"><div data-page-node-id="GshiVsPEvfYd4zEtlT4Og0" class="num" data-sp-bindable="database" data-sp-database-id="Rs9ixmFl6FWjJuQfEontpq" id="statRate"><!--pnid:Y6VTF9kdGS95xbp7Rooxv4-->0%</div><div data-page-node-id="FikdRBaLz4dQgynFdXBwcI" class="lbl"><span data-page-node-id="JlpQkB8Afz75NbnTIX2kic" data-i18n="rate"><!--pnid:Z1e4UHrmOCBjkqK4irzGXN-->完成率</span></div></div>
+  <div class="stats">
+    <div class="stat"><div class="num" data-sp-bindable="database" data-sp-database-id="Rs9ixmFl6FWjJuQfEontpq" id="statTotal">0</div><div class="lbl"><span data-i18n="allTasks" id="statTotalLbl">全部任务</span></div></div>
+    <div class="stat done"><div class="num" data-sp-bindable="database" data-sp-database-id="Rs9ixmFl6FWjJuQfEontpq" id="statDone">0</div><div class="lbl"><span data-i18n="done">已完成</span></div></div>
+    <div class="stat rate"><div class="num" data-sp-bindable="database" data-sp-database-id="Rs9ixmFl6FWjJuQfEontpq" id="statRate">0%</div><div class="lbl"><span data-i18n="rate">完成率</span></div></div>
   </div>
 
-  <div data-page-node-id="2ya5PpPKKoTDwdf8VnIj37" class="searchbar" id="searchbar">
-    <svg data-page-node-id="9k3p0trTiyXYAZwrOBXSoy" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle data-page-node-id="spfVrGMLdYSMPRaRoiXE9S" cx="11" cy="11" r="7"/><path data-page-node-id="od893jZFw8ND5FPAoywlUX" d="M20 20l-3.6-3.6"/></svg>
-    <input data-page-node-id="8ijLrpS1MtDL3OjmDDs6jP" autocomplete="off" data-i18n-ph="searchPh" id="searchInput" placeholder="搜索任务、时间…" type="text">
-    <span data-page-node-id="YZFcMNo1elCIPo7uQuhBy7" class="search-count" id="searchCount"></span>
-    <button data-page-node-id="HTRJ5cV4Sb9K9F3KRAluGU" aria-label="清除搜索" class="search-clear" id="searchClear" title="清除搜索" type="button"><!--pnid:RfABx64neG6npZAlq7jubc-->×</button>
+  <div class="searchbar" id="searchbar">
+    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input autocomplete="off" data-i18n-ph="searchPh" id="searchInput" placeholder="搜索任务、时间…" type="text">
+    <span class="search-count" id="searchCount"></span>
+    <button aria-label="清除搜索" class="search-clear" id="searchClear" title="清除搜索" type="button">×</button>
   </div>
 
-  <div data-page-node-id="IOaGIBxR4xfCsQZko9ZW0b" class="coord">
-    <div data-page-node-id="M83Qxk1lEbYB6rmbsN7lrq" class="coord-x-top">
-      <span data-page-node-id="wdN8o8Uib2zGE6YXv3iCNq" data-i18n="axisUrgent"><!--pnid:yUxF4esWVXsvRBtW2PSZAt-->← 紧急</span>
-      <span data-page-node-id="meACISmcgCQgXEdoBAuiSz" data-i18n="axisNotUrgent"><!--pnid:RccZmywF3lgUaU0E0HSXeB-->不紧急 →</span>
+  <div class="coord">
+    <div class="coord-x-top">
+      <span data-i18n="axisUrgent">← 紧急</span>
+      <span data-i18n="axisNotUrgent">不紧急 →</span>
     </div>
-    <div data-page-node-id="Brgi5W8Qt8fOI6DPLx7Ubt" class="coord-main">
-      <div data-page-node-id="lY1PLuzkHmBmPclObI2aTg" class="coord-y-left">
-        <span data-page-node-id="9kTPXRzIi6srALubjaDlFo" data-i18n="axisImportant"><!--pnid:qHr6au4s65B7TqrYXMSJeA-->重要</span>
-        <span data-page-node-id="2CbR6sPprxU5AWQ338dEpb" data-i18n="axisNotImportant"><!--pnid:uPvOKkDdWmLo24xussHO8w-->不重要</span>
+    <div class="coord-main">
+      <div class="coord-y-left">
+        <span data-i18n="axisImportant">重要</span>
+        <span data-i18n="axisNotImportant">不重要</span>
       </div>
-      <div data-page-node-id="N0qD9G26aK99vN1iPKD96e" class="quad" id="quad">
-        <section data-page-node-id="9WvHYDEaiEwd2EToKxrUpU" class="zone q1" data-zone="紧急重要">
-          <h2 data-page-node-id="4KJbVL0ni98HFb7tFIveiL"><span data-page-node-id="97iABzRSlKdtbO0gaP0oNg" class="dot"></span><span data-page-node-id="J2BjI7GdrJPMAJQmLZyk5B" data-i18n="q1"><!--pnid:4jZxVjjPdwKWS7gurGrdz5-->紧急重要</span></h2>
-          <p data-page-node-id="3hHAwtmtGD90ptGu4aEwSc" class="desc"><span data-page-node-id="2Ed17bAoujv93upAX5akJm" data-i18n="q1d"><!--pnid:eXE3QCnUQo4NAZ3Nfx3Axz-->立即去做</span></p>
-          <div data-page-node-id="5I75l9bKgeW4KQr5YfZk8A" class="cards" data-cards="紧急重要"></div>
+      <div class="quad" id="quad">
+        <section class="zone q1" data-zone="紧急重要">
+          <h2><span class="dot"></span><span data-i18n="q1">紧急重要</span></h2>
+          <p class="desc"><span data-i18n="q1d">立即去做</span></p>
+          <div class="cards" data-cards="紧急重要"></div>
         </section>
-        <section data-page-node-id="BM4AM1ubznJWgEvfYkXOt8" class="zone q2" data-zone="不紧急重要">
-          <h2 data-page-node-id="E8b9V8q19XMqDTGr1OQsvS"><span data-page-node-id="timwoZ3lcHASrgouPCSmWF" class="dot"></span><span data-page-node-id="RoumJsn8vSE8qLdBkWFwEL" data-i18n="q2"><!--pnid:SXvxUV7NTU7dzxuHHLY7dR-->不紧急重要</span></h2>
-          <p data-page-node-id="TNFxuL3Nsbk1voGEVjwa7m" class="desc"><span data-page-node-id="sHeedlWMuLmK7CUrnz0wPG" data-i18n="q2d"><!--pnid:n8DbpTNAhTtitbJLDmk4vK-->计划安排</span></p>
-          <div data-page-node-id="6hE6DFc4Ape9w8ShsgQGbp" class="cards" data-cards="不紧急重要"></div>
+        <section class="zone q2" data-zone="不紧急重要">
+          <h2><span class="dot"></span><span data-i18n="q2">不紧急重要</span></h2>
+          <p class="desc"><span data-i18n="q2d">计划安排</span></p>
+          <div class="cards" data-cards="不紧急重要"></div>
         </section>
-        <section data-page-node-id="mvqNjRQj9d5hEWzkihjpP1" class="zone q3" data-zone="紧急不重要">
-          <h2 data-page-node-id="GVHhZs367BitdxrWtty3Zw"><span data-page-node-id="pk7gyNbMWzZj9jhzYqgfSc" class="dot"></span><span data-page-node-id="2UBuoVj0zADxC0rujtqy98" data-i18n="q3"><!--pnid:UjePRxPhs8QdWGeml8glI5-->紧急不重要</span></h2>
-          <p data-page-node-id="SLi29hZevz0lTAKWMNDyq3" class="desc"><span data-page-node-id="mdHEweXBOdKit0N6bWhgS8" data-i18n="q3d"><!--pnid:7Pau95jeX7EHhHLDuWCmKM-->尽量委托 / 快速处理</span></p>
-          <div data-page-node-id="uK6nvkbLQQG6tdLXtitAvh" class="cards" data-cards="紧急不重要"></div>
+        <section class="zone q3" data-zone="紧急不重要">
+          <h2><span class="dot"></span><span data-i18n="q3">紧急不重要</span></h2>
+          <p class="desc"><span data-i18n="q3d">尽量委托 / 快速处理</span></p>
+          <div class="cards" data-cards="紧急不重要"></div>
         </section>
-        <section data-page-node-id="RCq3JRcP9Ij4heLcP0IhKi" class="zone q4" data-zone="不紧急不重要">
-          <h2 data-page-node-id="aatlAR28NI63WJAQNq7ZjN"><span data-page-node-id="va2boLkkhCWJdmgSti9U6J" class="dot"></span><span data-page-node-id="kJO96iDDfpbpxhaIGfqzmO" data-i18n="q4"><!--pnid:ZPvQRHTrZXhdkFPzGbftNu-->不紧急不重要</span></h2>
-          <p data-page-node-id="fOtIiir9o9pZUXnFtBKlIi" class="desc"><span data-page-node-id="6QqUI2a9YfAxliw1xNvlN3" data-i18n="q4d"><!--pnid:MOjIAB3yIXTHqQ85cgnznu-->有空再做 / 可放弃</span></p>
-          <div data-page-node-id="11ZcQIllaUpdtmnhoVlhsA" class="cards" data-cards="不紧急不重要"></div>
+        <section class="zone q4" data-zone="不紧急不重要">
+          <h2><span class="dot"></span><span data-i18n="q4">不紧急不重要</span></h2>
+          <p class="desc"><span data-i18n="q4d">有空再做 / 可放弃</span></p>
+          <div class="cards" data-cards="不紧急不重要"></div>
         </section>
       </div>
     </div>
   </div>
 
-  <form data-page-node-id="SuQeUSq4bKH7DH7WrbxB7v" class="addbar" id="addForm">
-    <input data-page-node-id="U6Z6N4f4pIu0X5EdQysYk3" autocomplete="off" data-i18n-ph="newTask" name="task" placeholder="新任务" type="text">
-    <input data-page-node-id="G7vJOavirw3BvXfgYU696T" autocomplete="off" data-i18n-ph="time" name="time" placeholder="时间" type="text">
-    <input data-page-node-id="wn1Nwq0vk7JMEEESXiKscq" autocomplete="off" data-i18n-ph="deadline" name="deadline" placeholder="截止日期" title="截止日期" type="date">
-    <input data-page-node-id="o0NdfvOecM1R7a4oZsHqhn" autocomplete="off" data-i18n-ph="estimate" name="estimate" placeholder="预计用时" type="text">
-    <input data-page-node-id="M1jcYEK5Kn9vBi5OoS15hS" autocomplete="off" data-i18n-ph="actual" name="actual" placeholder="实际用时" type="text">
-    <select data-page-node-id="NZnXKXcZ9LXneecg2CIXXB" aria-label="象限" name="quadrant">
-      <option data-page-node-id="lPFfShgtEn4onTVXjy5nAG" data-i18n-label="q1" value="紧急重要"><!--pnid:9saVe9BLzzv4ILYczeWl0E-->紧急重要</option>
-      <option data-page-node-id="bmjHIwzOKT73Chz09qQAza" data-i18n-label="q2" value="不紧急重要"><!--pnid:gnnb49JdetSCaTE5Pu7Ple-->不紧急重要</option>
-      <option data-page-node-id="lmnesiux29R8S27XCQjMQH" data-i18n-label="q3" value="紧急不重要"><!--pnid:VFT6vpApak34Pbmv8t83xw-->紧急不重要</option>
-      <option data-page-node-id="wMSnXHyhdT7A3KpMcU5lQI" data-i18n-label="q4" value="不紧急不重要"><!--pnid:SXohjfZO7J8jdXESjbEFXS-->不紧急不重要</option>
+  <form class="addbar" id="addForm">
+    <input autocomplete="off" data-i18n-ph="newTask" name="task" placeholder="新任务" type="text">
+    <input autocomplete="off" data-i18n-ph="time" name="time" placeholder="时间" type="text">
+    <input autocomplete="off" data-i18n-ph="deadline" name="deadline" placeholder="截止日期" title="截止日期" type="date">
+    <input autocomplete="off" data-i18n-ph="estimate" name="estimate" placeholder="预计用时" type="text">
+    <input autocomplete="off" data-i18n-ph="actual" name="actual" placeholder="实际用时" type="text">
+    <select aria-label="象限" name="quadrant">
+      <option data-i18n-label="q1" value="紧急重要">紧急重要</option>
+      <option data-i18n-label="q2" value="不紧急重要">不紧急重要</option>
+      <option data-i18n-label="q3" value="紧急不重要">紧急不重要</option>
+      <option data-i18n-label="q4" value="不紧急不重要">不紧急不重要</option>
     </select>
-    <button data-page-node-id="cAVzQMQEoAODHy3FXePw1U" id="addBtn" type="submit"><span data-page-node-id="kvfcjmnsRujXIIhkKvjtqp" data-i18n="addTask"><!--pnid:SEkQWtsJLVjvww19wlyVKE-->+ 添加任务</span></button>
+    <button id="addBtn" type="submit"><span data-i18n="addTask">+ 添加任务</span></button>
   </form>
 
-  <p data-page-node-id="sy8JaTAthOim22fLhNEdEb" class="tip"><span data-page-node-id="AnmVwz3tu0q2fDmB61505V" data-i18n="tip"><!--pnid:mFQWqodo3HUum1SWy5NnG5-->提示：任务自动排序——有数字按数字从小到大，无数字按拼音/首字母，符号开头排最后；拖卡片可归类，点格子可编辑，勾选随时取消。</span></p>
+  <p class="tip"><span data-i18n="tip">提示：任务自动排序——有数字按数字从小到大，无数字按拼音/首字母，符号开头排最后；拖卡片可归类，点格子可编辑，勾选随时取消。</span></p>
 </div>
 
-<button data-page-node-id="y0cMJSuHa6r4uQn1Oz6Gvo" aria-label="设置" class="settings-fab" id="settingsFab" title="设置" type="button">
-  <svg data-page-node-id="7P3SQsjd6xfuZ1FiDHESa0" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><circle data-page-node-id="1jccgNUXpN1FuJP1uETFZC" cx="12" cy="12" r="3"/><path data-page-node-id="5O02WPctiVnVqCH42xFTAA" d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.63 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.63a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.37 9v.09A1.7 1.7 0 0 0 20.93 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+<button aria-label="设置" class="settings-fab" id="settingsFab" title="设置" type="button">
+  <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.63 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.63a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.37 9v.09A1.7 1.7 0 0 0 20.93 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
 </button>
-<div data-page-node-id="7D5QXTrO9b0svohSNvLX3D" class="settings-panel" id="settingsPanel" role="dialog">
-  <h3 data-page-node-id="hLXwfmkH5T109MGLGs51XJ" data-i18n="settings"><!--pnid:lTzodxpNDM2TawOArbe70N-->设置</h3>
-  <div data-page-node-id="FXb9E8K348uqF1j7t7dKH8" class="set-group">
-    <div data-page-node-id="y2Yao43eUrEl4pGLSRJgyx" class="set-label" data-i18n="language"><!--pnid:laYmEDsZNZaUja9aiNS0Lt-->语言</div>
-    <div data-page-node-id="ptdyANSjt0MMh1plH5krIi" class="seg" id="langSeg">
-      <button data-page-node-id="9OiJdwnlN3wJo26j000Hbm" data-lang="zh" type="button"><!--pnid:dM9wDz5etBnnn8jerZfBaS-->简体中文</button>
-      <button data-page-node-id="XehrZBNGhYPoJIEgpt8qHk" data-lang="en" type="button"><!--pnid:GFBfjdMCCaOhwLkJi4VM70-->English</button>
+<div class="settings-panel" id="settingsPanel" role="dialog">
+  <h3 data-i18n="settings">设置</h3>
+  <div class="set-group">
+    <div class="set-label" data-i18n="language">语言</div>
+    <div class="seg" id="langSeg">
+      <button data-lang="zh" type="button">简体中文</button>
+      <button data-lang="en" type="button">English</button>
     </div>
   </div>
-  <div data-page-node-id="n0OMovoLmTGcvZjDyM9Y43" class="set-group">
-    <div data-page-node-id="OfRNBNSLqFpFE70y95j4c7" class="set-label" data-i18n="theme"><!--pnid:0fkZLjC0rItv7Q3FelLd0m-->面板配色</div>
-    <div data-page-node-id="OZMfuS4tL67Ip6BKCvgxVJ" class="swatches" id="themeSwatches">
-      <button data-page-node-id="aSfwERYbrndbaJvzxXjTbY" class="swatch" data-theme="blue" title="Google Blue" type="button"></button>
-      <button data-page-node-id="GtGmlHLEBpNrzO4X0UaMGz" class="swatch" data-theme="red" title="Google Red" type="button"></button>
-      <button data-page-node-id="FGTOygEba02lQad4n78dpM" class="swatch" data-theme="yellow" title="Google Yellow" type="button"></button>
-      <button data-page-node-id="wjQd1XCaAIzwlBjKqd3dsA" class="swatch" data-theme="green" title="Google Green" type="button"></button>
-      <button data-page-node-id="q9qzynVUlXuN7qLlBndcxt" class="swatch" data-theme="purple" title="Google Purple" type="button"></button>
-      <button data-page-node-id="HxplUdxf0sv5EFGSvHeCQP" class="swatch" data-theme="teal" title="Google Teal" type="button"></button>
+  <div class="set-group">
+    <div class="set-label" data-i18n="theme">面板配色</div>
+    <div class="swatches" id="themeSwatches">
+      <button class="swatch" data-theme="blue" title="Google Blue" type="button"></button>
+      <button class="swatch" data-theme="red" title="Google Red" type="button"></button>
+      <button class="swatch" data-theme="yellow" title="Google Yellow" type="button"></button>
+      <button class="swatch" data-theme="green" title="Google Green" type="button"></button>
+      <button class="swatch" data-theme="purple" title="Google Purple" type="button"></button>
+      <button class="swatch" data-theme="teal" title="Google Teal" type="button"></button>
     </div>
   </div>
-  <div data-page-node-id="rlN5M70Fm24nwVAtk9dLs8" class="dark-row">
-    <span data-page-node-id="HzFXpzdjV70LjvV7r1FXVL" class="set-label" data-i18n="darkMode"><!--pnid:ATGcQDXTT7XhdWAzejqxi3-->深色模式</span>
-    <label data-page-node-id="r4QsC3lx8IRjDJwWZapMm9" class="switch"><input data-page-node-id="BJRBapQy3I5UK6lKevvl6y" id="darkToggle" type="checkbox"><span data-page-node-id="iVdoZEloiEdkgdQ8bdBnWu" class="slider"></span></label>
+  <div class="dark-row">
+    <span class="set-label" data-i18n="darkMode">深色模式</span>
+    <label class="switch"><input id="darkToggle" type="checkbox"><span class="slider"></span></label>
   </div>
-  <div data-page-node-id="34OYD0Fsn0ey63t1whg56E" class="dark-row">
-    <span data-page-node-id="IievLGSGttBI6DTWeuSF7x" class="set-label" data-i18n="manualSort"><!--pnid:vWpsLthb2kOwlzG29BCfLJ-->手动排序</span>
-    <label data-page-node-id="OxvqexB0DpkCqbk7YWfkb0" class="switch"><input data-page-node-id="J1P7j77vWj1MutiNL44uzi" id="manualSortToggle" type="checkbox"><span data-page-node-id="4nSj3kjSZCmMfqTA5sUrl8" class="slider"></span></label>
+  <div class="dark-row">
+    <span class="set-label" data-i18n="manualSort">手动排序</span>
+    <label class="switch"><input id="manualSortToggle" type="checkbox"><span class="slider"></span></label>
   </div>
-  <div data-page-node-id="MeAgNuAosnAUxVYSXH4mBf" class="help-toggle" id="helpToggle" role="button" tabindex="0"><span data-page-node-id="OpZpzz1BRfMsxzMiQVzlQV" data-i18n="helpTitle"><!--pnid:GnolgeUqEVLUcK19l5QqMX-->使用说明 / 快捷键</span><span data-page-node-id="TJ9vHa6IizK9bgxC7CtlLr" class="help-arrow"><!--pnid:ti71D1g7n8JKRcSi4fl4Ko-->▶</span></div>
-  <div data-page-node-id="Ijcm0ZzkPgvDrtcfLs0HxE" class="help-body" id="helpBody">
-    <p data-page-node-id="AJtD9DmEGDC3q9hsk0oQN4" data-i18n-html="help1"><b data-page-node-id="ADsHyswVdyVuWEk9ScmakP"><!--pnid:jCbHlV6mVnNGYexgVam53z-->归类：</b><!--pnid:3OIu2sfOmccT5b06Boyaud-->按住卡片拖到任意象限，松手即保存；开启手动排序后还能拖到某张卡片上方插入指定位置。</p>
-    <p data-page-node-id="AKoorySe3zSaIIeQYsxfdF" data-i18n-html="help2"><b data-page-node-id="ErJdVsOYXmxpNBgqT7YB4S"><!--pnid:LuyABLTHP26PbCzGndhPdf-->编辑：</b><!--pnid:ShwDJcxciyAgKMIlJ1s9OG-->点任务名、时间、预计/实际用时可直接改，离开输入框即保存；勾选框随时取消。</p>
-    <p data-page-node-id="RnctjhvICawv8KX8WmoIBJ" data-i18n-html="help3"><b data-page-node-id="xSQNSOUvkLD5yFu6Y9r445"><!--pnid:DpAyxLbWlteqB0zRyO4VqD-->查找：</b><!--pnid:oQQu7s74TEvDQ7fIa81JYp-->顶部搜索框按任务/时间/用时实时筛选，输入 <b data-page-node-id="GfXa7IjelgJjfPC5DrcyZv"><!--pnid:NgT6ootpsR9WsVdQLKvjFd-->/</b><!--pnid:0nF4bF34S3TAUCxix7kLu3--> 快速聚焦，<b data-page-node-id="cIX1cTaXkYWnV3DeoVrphW"><!--pnid:ZYX5Owgn7PlSgfk7pNNKae-->Esc</b><!--pnid:rjtPmdUd8Vcv9w9844Xou0--> 清空。</p>
-    <p data-page-node-id="gWow3ZDwP4r5r3eNw3hXfw" data-i18n-html="help4"><b data-page-node-id="ZJYmWG2b1dYIOXkYpLZTBJ"><!--pnid:CtT8NXERgfpPUewITQqkrP-->快捷键：</b><!--pnid:ihShWQkepm9A6OoAVBWGEQ-->在底部输入框按 <b data-page-node-id="UoICybq4NlEusgGSYHrkc5"><!--pnid:Y1BL4WKng9tShdqcm4c5aj-->回车</b><!--pnid:2LfplUebcpBo2yqAmHYZDQ--> 添加任务；<b data-page-node-id="exu6BP8DPONTBG9mGS5qBA"><!--pnid:Zi5NOUhs5yERWLjJYK36Tc-->Esc</b><!--pnid:VzVyf3k6Zs4ZcEZfgupiIc--> 关闭设置面板；<b data-page-node-id="UAvDr0K1GDPohsgGsws0EP"><!--pnid:pzvaoWAhk0w8SHbw3zSYTy-->/</b><!--pnid:d4U2gjP9TebDtoGLHV560A--> 聚焦搜索框（输入时无效）。</p>
-    <p data-page-node-id="D00Vk1XiLAhmprvqOrSWy6" data-i18n-html="help5"><b data-page-node-id="QtAYt3FAfaU5iB5LWDDqV7"><!--pnid:R5Xk8XbS3ZUsRNSgtZbMZH-->已完成：</b><!--pnid:BV40aEP3Opgv2XMlyoL0VE-->勾选的任务自动收进各象限的「已完成 N 项」折叠区，可展开查看、取消勾选或删除。</p>
-    <p data-page-node-id="CK61brFqBoHoeMRLPea73J" data-i18n-html="help6"><b data-page-node-id="8WEmjg02dlX8Z5vDLRTFWU"><!--pnid:oAZ4sAfa2G2iLcuF2OhfEa-->截止日期：</b><!--pnid:Nl8hf7yPwauUPMaiesDmpG-->卡片上的日期可直接改。未完成任务到期当天标橙、逾期标红并显示逾期天数；已完成的不提示。</p>
-    <p data-page-node-id="914uWYEFx13qgEM4yVTBrK" data-i18n-html="help7"><b data-page-node-id="DmrqhqyHYPImrq1bZIffQk"><!--pnid:XTzwKdKHh1z0lG5iTqVLlu-->用时对比：</b><!--pnid:cxOu8yOBxMiIe3SLOV75uA-->预计/实际用时填"1小时""90分钟""1.5h"都能识别，下方进度条显示省时或超时；只填预计时也能显示基准。</p>
-    <p data-page-node-id="WGSrs8wjaWnwvnvDzjifAb" data-i18n-html="help8"><b data-page-node-id="npBhMQkUV7tN4hdXsokPlJ"><!--pnid:UqC1aiwWqBNawNQa4dgUwp-->设置：</b><!--pnid:xoJl5GaTeZldplmYUHGlbW-->语言、配色、深色模式、排序方式都只保存在当前设备，任务数据在云端。</p>
+  <div class="help-toggle" id="helpToggle" role="button" tabindex="0"><span data-i18n="helpTitle">使用说明 / 快捷键</span><span class="help-arrow">▶</span></div>
+  <div class="help-body" id="helpBody">
+    <p data-i18n-html="help1"><b>归类：</b>按住卡片拖到任意象限，松手即保存；开启手动排序后还能拖到某张卡片上方插入指定位置。</p>
+    <p data-i18n-html="help2"><b>编辑：</b>点任务名、时间、预计/实际用时可直接改，离开输入框即保存；勾选框随时取消。</p>
+    <p data-i18n-html="help3"><b>查找：</b>顶部搜索框按任务/时间/用时实时筛选，输入 <b>/</b> 快速聚焦，<b>Esc</b> 清空。</p>
+    <p data-i18n-html="help4"><b>快捷键：</b>在底部输入框按 <b>回车</b> 添加任务；<b>Esc</b> 关闭设置面板；<b>/</b> 聚焦搜索框（输入时无效）。</p>
+    <p data-i18n-html="help5"><b>已完成：</b>勾选的任务自动收进各象限的「已完成 N 项」折叠区，可展开查看、取消勾选或删除。</p>
+    <p data-i18n-html="help6"><b>截止日期：</b>卡片上的日期可直接改。未完成任务到期当天标橙、逾期标红并显示逾期天数；已完成的不提示。</p>
+    <p data-i18n-html="help7"><b>用时对比：</b>预计/实际用时填"1小时""90分钟""1.5h"都能识别，下方进度条显示省时或超时；只填预计时也能显示基准。</p>
+    <p data-i18n-html="help8"><b>设置：</b>语言、配色、深色模式、排序方式只保存在当前设备；任务数据按运行环境保存到云端或本机。</p>
   </div>
-  <div data-page-node-id="2oNQrlPC8DUcCWXjFR7MDc" class="set-foot" data-i18n="prefNote"><!--pnid:FKMsYhVh5YLtkNZpF2v8ZT-->设置仅保存在当前设备</div>
+  <div class="set-foot" data-i18n="prefNote">设置仅保存在当前设备</div>
 </div>
 
-<div data-page-node-id="T5R5Cgn9ftaFAX0MWAiMtp" id="toast"></div>
+<div id="toast"></div>
 
-<script data-page-node-id="oR3SPuJAl4Ai4eOiqlcnQz" data-pnid-children="OGofnAPAKxzPB86wmWRRcD">
+<script>
 (function () {
   /* ===== Universal storage adapter =====
-     Runs unchanged whether opened in WorkBuddy (cloud table), in the
-     Electron desktop app (local JSON file), or anywhere else such as a
-     plain browser / DeepSeek harness (localStorage). */
+     Runs unchanged whether opened in a host that injects a data-table SDK
+     (cloud table), in the Electron desktop app (local JSON file), or
+     anywhere else such as a plain browser / HTML preview harness
+     (localStorage). */
   var STORAGE_KEY = 'tox_taskboard_records_v1';
   var SEED_RECORDS = [];
 
@@ -470,7 +471,7 @@
       help5:'<b>已完成：</b>勾选的任务自动收进各象限的「已完成 N 项」折叠区，可展开查看、取消勾选或删除。',
       help6:'<b>截止日期：</b>卡片上的日期可直接改。未完成任务到期当天标橙、逾期标红并显示逾期天数；已完成的不提示。',
       help7:'<b>用时对比：</b>预计/实际用时填"1小时""90分钟""1.5h"都能识别，下方进度条显示省时或超时；只填预计时也能显示基准。',
-      help8:'<b>设置：</b>语言、配色、深色模式、排序方式都只保存在当前设备，任务数据在云端。',
+      help8:'<b>设置：</b>语言、配色、深色模式、排序方式只保存在当前设备；任务数据按运行环境保存到云端或本机。',
       doneFold:'已完成 {n} 项', foldHide:'收起', foldShow:'展开', foldToggledOn:'已展开已完成区', foldToggledOff:'已收起已完成区',
       langChanged:'已切换为简体中文', themeChanged:'配色已更新',
       darkChanged:'已开启深色模式', lightChanged:'已关闭深色模式',
@@ -504,7 +505,7 @@
       help5:'<b>Completed:</b> Checked tasks are folded into a Done section in each quadrant. Expand it to review, uncheck, or delete them.',
       help6:'<b>Deadline:</b> The date on each card is editable. Open tasks turn orange on the due date and red when overdue; completed ones are not flagged.',
       help7:'<b>Time comparison:</b> Enter durations like "1 hour", "90 minutes", or "1.5h". The bar shows time saved or exceeded against the estimate.',
-      help8:'<b>Preferences:</b> Language, theme, dark mode, and sort mode are saved on this device only. Tasks are stored in the cloud.',
+      help8:'<b>Preferences:</b> Language, theme, dark mode, and sort mode are saved on this device only. Task data is saved to the cloud or to this device, depending on where the page runs.',
       doneFold:'Completed: {n}', foldHide:'Hide', foldShow:'Show', foldToggledOn:'Completed section expanded', foldToggledOff:'Completed section collapsed',
       langChanged:'Language switched to English', themeChanged:'Theme updated',
       darkChanged:'Dark mode on', lightChanged:'Dark mode off',
