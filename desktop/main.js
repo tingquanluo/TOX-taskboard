@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain, dialog, Menu } = require('electron');
 const fs = require('fs');
 const path = require('path');
+const updater = require('./update');
 
 const DATA_FILE = path.join(app.getPath('userData'), 'tasks.json');
 
@@ -50,6 +51,8 @@ ipcMain.handle('tb:load', () => readData());
 ipcMain.handle('tb:save', (event, rows) => writeData(Array.isArray(rows) ? rows : []));
 ipcMain.handle('tb:datapath', () => DATA_FILE);
 
+updater.register();
+
 let win = null;
 
 function createWindow() {
@@ -59,6 +62,7 @@ function createWindow() {
     minWidth: 980,
     minHeight: 640,
     title: 'taskboard',
+    icon: path.join(__dirname, 'icon.png'),
     backgroundColor: '#f5f7fb',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),

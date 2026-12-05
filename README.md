@@ -9,12 +9,26 @@ Default language is **English** and the default theme is **teal** . Both can be 
 
 - **Four quadrants** arranged as a coordinate system: urgent/important (top-left), not urgent/important (top-right), urgent/not important (bottom-left), not urgent/not important (bottom-right).
 - **Drag and drop** cards between quadrants; optional manual ordering (settings → Manual order).
-- **Inline editing** of task name, time, estimated time, actual time, and deadline. Changes save on blur.
+- **Start time = today's task**: fill in a start time (e.g. `15:00`) and the task is assumed to be done today. When the computer clock reaches it, the card starts **timing itself** live against the estimate.
+- **Inline editing** of task name, start time, estimate, and deadline. Changes save on blur.
 - **Auto sorting** inside each quadrant: numbers ascending first, then first letter / pinyin, symbols last. Toggleable.
-- **Search** filters tasks by name, time, estimate, and actual time in real time.
+- **Search** filters tasks by name, start time, estimate, and actual time in real time.
 - **Deadline reminders**: due today (orange), due within 3 days (light orange), overdue (red, with day count). Completed tasks are not flagged.
-- **Time comparison bar**: green when actual is within estimate, red when exceeded, with the minute difference.
-- **Completed tasks folding**, keyboard shortcuts, six color themes, and dark mode. Preferences are saved on the current device.
+- **Live timer**: tick the checkbox when you finish and the timer stops, writing the actual duration automatically — no manual entry (actual time is read-only). Running green, over-estimate red, and a countdown-free `starts 15:00` state before the start time.
+- **Deadline means delivery**: the date input on a card is the day the task is due to be delivered, independent of the start time.
+- **Completed tasks folding**, keyboard shortcuts, **eight color themes (four solid + four gradient presets)**, and dark mode. Preferences are saved on the current device.
+- **In-app updates**: Settings → *Version & updates* checks the latest GitHub release, downloads the installer, and overwrites the current Windows install in place on restart. Tasks live in `%APPDATA%`, so they survive the update.
+
+## Updating
+
+Settings → **Version & updates** shows the running version and a *Check for updates* button.
+
+1. The check reads the newest release from the GitHub releases API (public repo, no token).
+2. If it is newer, the NSIS installer is downloaded to `%TEMP%\taskboard-update` with a progress bar.
+3. *Restart and install* renames the existing `Uninstall taskboard.exe`, launches the new installer silently with `/S /D=<current folder>`, and quits. The installer lays its files on top of the old copy, then the app relaunches.
+4. Before launching, `tasks.json` is copied to `tasks.json.pre-update.bak`.
+
+The **portable** build cannot self-update (it runs from a temporary folder), so it only offers a download link.
 
 ## Files
 
@@ -59,4 +73,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Language
 
-Set `var lang = 'en'` (or `'zh'`) and `var theme = 'teal'` (or any value in `THEMES`) near the top of the script block to change the built-in defaults. One-time migration flags (`taskboard_lang_default_en_<databaseId>` and `taskboard_theme_default_teal_<databaseId>`) apply the new defaults on the first load for existing users; after that, choices made in the settings panel are respected.
+Set `var lang = 'en'` (or `'zh'`) and `var theme = 'teal'` (or any value in `THEMES`: `yellow`, `green`, `purple`, `teal`, `sunset`, `ocean`, `aurora`, `sakura` — the last four are gradient presets) near the top of the script block to change the built-in defaults. One-time migration flags (`taskboard_lang_default_en_<databaseId>` and `taskboard_theme_default_teal_<databaseId>`) apply the new defaults on the first load for existing users; after that, choices made in the settings panel are respected.
