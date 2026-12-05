@@ -18,24 +18,40 @@ Default language is **English** and the default theme is **teal** . Both can be 
 
 ## Files
 
-- `index.html` — the complete task board page.
-- `database-schema.json` — the backing data table field definitions.
+- `index.html` — the complete task board page (universal: cloud / local file / localStorage).
+- `database-schema.json` — field definitions for the WorkBuddy cloud table.
+- `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` — make it an installable offline PWA.
+- `desktop/` — Electron source for the standalone Windows app.
 
-## Two ways to run
+## One file, three environments
 
-### 1. Desktop app (standalone, no WorkBuddy needed)
+`index.html` detects where it is running and picks the right storage automatically — no configuration, no separate builds:
 
-See [`desktop/README.md`](desktop/README.md). The Windows `.exe` runs on its own with no account, no cloud, and no internet — data is saved to a local JSON file. Download a ready-made build from [Releases](../../releases), or build it from the `desktop/` source with `npm install && npm run dist`.
+| Environment | Storage used |
+|---|---|
+| **WorkBuddy** page | Cloud database table (multi-device) |
+| **Desktop app** (Electron) | Local JSON file `%APPDATA%\\tox-taskboard\\tasks.json` |
+| **Any browser / other web harness** (e.g. DeepSeek harness) | Browser `localStorage` |
 
-### 2. WorkBuddy data page (cloud)
+So the same file can be opened in WorkBuddy, in a plain browser, or in any other HTML preview environment, and editing always persists somewhere sensible. You only need one copy.
 
-The root `index.html` is a WorkBuddy data page. It loads the WorkBuddy page SDK and writes to a specific cloud database, so **opening it as a plain local file shows a static preview only** — editing will not persist.
+## Three ways to install / run
 
-To use it with live data:
+### 1. Windows desktop app (standalone)
 
-1. Open the page in your WorkBuddy library (the published page already contains the SDK injection).
-2. Or create a new data page in WorkBuddy, paste this HTML, and bind it to a database with the fields in `database-schema.json`.
-3. Update `DATABASE_ID` near the top of the `<script>` block if you bind a different database.
+See [`desktop/README.md`](desktop/README.md). Download a ready-made `.exe` from [Releases](../../releases), or build from `desktop/` with `npm install && npm run dist`. Data is saved to a local JSON file; no account, cloud, or internet required.
+
+### 2. Android / installable web app (PWA)
+
+The repository root is a **progressive web app**: `manifest.webmanifest` + `sw.js` + icons make it installable and offline-capable.
+
+1. Host the repository over HTTPS (GitHub Pages works: Settings → Pages → deploy from `main`).
+2. Open the published URL in Chrome on Android.
+3. Tap the menu → **Add to Home screen / Install app**. It then opens full-screen with its own icon, like a native app, and keeps working offline.
+
+### 3. WorkBuddy data page (cloud)
+
+Open the page in your WorkBuddy library, or import it as a data page and bind it to a database with the fields in `database-schema.json`. When WorkBuddy injects its database SDK, the page automatically uses the cloud table and syncs across devices.
 
 ## License
 

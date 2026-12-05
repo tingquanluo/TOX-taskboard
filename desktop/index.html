@@ -4,6 +4,10 @@
 <meta data-page-node-id="zedolPpWQ2wLieB0Ej2WAM" charset="utf-8">
 <meta data-page-node-id="ckekMuYo2FalLFP4xe8msG" content="width=device-width, initial-scale=1" name="viewport">
 <title data-page-node-id="7cnOo6Q63LcrpvnsZVMmxS" data-pnid-children="KPpK5Kwn6ZsBQSDktil1lM">任务表</title>
+<meta name="theme-color" content="#0d9488">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style data-page-node-id="He3HSHrB5j7tA4Fn8W5gR2" data-pnid-children="G7frV4n6zsiFxWDUCLoi1g">
   :root{
     --bg:#f5f7fb; --card:#fff; --ink:#202124; --sub:#5f6368; --line:#e3e6eb;
@@ -341,11 +345,10 @@
 
 <script data-page-node-id="oR3SPuJAl4Ai4eOiqlcnQz" data-pnid-children="OGofnAPAKxzPB86wmWRRcD">
 (function () {
-  /* ===== Local storage adapter (standalone build) =====
-     Mimics the WorkBuddy database SDK so the whole page runs unchanged.
-     - In Electron: persists to a JSON file via window.taskboardStore (preload).
-     - In a plain browser: falls back to localStorage.
-  */
+  /* ===== Universal storage adapter =====
+     Runs unchanged whether opened in WorkBuddy (cloud table), in the
+     Electron desktop app (local JSON file), or anywhere else such as a
+     plain browser / DeepSeek harness (localStorage). */
   var STORAGE_KEY = 'tox_taskboard_records_v1';
   var SEED_RECORDS = [];
 
@@ -389,7 +392,7 @@
   function tbNewId() {
     return 'r_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
   }
-  var db = {
+  var localDb = {
     query: function () {
       return tbReadRows().then(function (rows) {
         return { results: rows.slice(), hasMore: false, nextCursor: null };
@@ -424,7 +427,12 @@
       });
     }
   };
-  window.__TASKBOARD_LOCAL__ = true;
+
+  var cloudDb = window.__SMART_PAGE__ && window.__SMART_PAGE__.database;
+  var db = cloudDb || localDb;
+  var STORAGE_MODE = cloudDb ? 'cloud' : (window.taskboardStore ? 'file' : 'local');
+  window.__TASKBOARD_STORAGE_MODE__ = STORAGE_MODE;
+  window.__TASKBOARD_LOCAL__ = !cloudDb;
   var DATABASE_ID = 'Rs9ixmFl6FWjJuQfEontpq';
   var DRAFT_KEY = 'taskboard_draft_' + DATABASE_ID;
   var SETTINGS_KEY = 'taskboard_settings_' + DATABASE_ID;
@@ -784,11 +792,7 @@
     return { cls: '', label: '' };
   }
 
-  if (!db) {
-    document.getElementById('noSdk').style.display = 'block';
-    addBtn.disabled = true;
-    return;
-  }
+  /* universal adapter: db is always available */
 
   // 表单草稿缓存（含 addRecord 时的必备链路）
   function formVal(name) {
@@ -1326,6 +1330,13 @@
 
   loadData();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
