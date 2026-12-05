@@ -55,6 +55,8 @@ So the same file can be opened as a hosted page, in a plain browser, or in any o
 
 See [`desktop/README.md`](desktop/README.md). Download a ready-made `.exe` from [Releases](../../releases) (`taskboard-*.exe`), or build from `desktop/` with `npm install && npm run dist`. Data is saved to a local JSON file; no account, cloud, or internet required.
 
+> 中文下载说明见 **[下载说明.md](下载说明.md)**：装哪个文件、第三方下载器把文件名存成 UUID 丢了 `.exe` 怎么救、SmartScreen 提示怎么处理、如何校验 SHA256。
+
 ### 2. Android / installable web app (PWA)
 
 The repository root is a **progressive web app**: `manifest.webmanifest` + `sw.js` + icons make it installable and offline-capable.
