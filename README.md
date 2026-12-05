@@ -39,7 +39,7 @@ So the same file can be opened as a hosted page, in a plain browser, or in any o
 
 ### 1. Windows desktop app (standalone)
 
-See [`desktop/README.md`](desktop/README.md). Download a ready-made `.exe` from [Releases](../../releases), or build from `desktop/` with `npm install && npm run dist`. Data is saved to a local JSON file; no account, cloud, or internet required.
+See [`desktop/README.md`](desktop/README.md). Download a ready-made `.exe` from [Releases](../../releases) (`TOX.Task.Board.*.exe`), or build from `desktop/` with `npm install && npm run dist`. Data is saved to a local JSON file; no account, cloud, or internet required.
 
 ### 2. Android / installable web app (PWA)
 
