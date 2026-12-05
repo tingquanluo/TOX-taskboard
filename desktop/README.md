@@ -6,8 +6,8 @@ A Windows desktop version of the task board. It is fully standalone: **no accoun
 
 Download the `.exe` from the [Releases](../../releases) page:
 
-- **`TOX.Task.Board.1.0.0.exe`** — portable, double-click to run, no install.
-- **`TOX.Task.Board.Setup.1.0.0.exe`** — installer (creates desktop & start-menu shortcuts).
+- **`taskboard-1.0.0-portable.exe`** — portable, double-click to run, no install.
+- **`taskboard-setup-1.0.0.exe`** — installer (creates desktop & start-menu shortcuts).
 
 ## Build from source
 

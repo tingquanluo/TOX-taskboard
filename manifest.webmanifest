@@ -1,6 +1,6 @@
 {
-  "name": "TOX Task Board",
-  "short_name": "Task Board",
+  "name": "taskboard",
+  "short_name": "taskboard",
   "description": "Four-quadrant task board with drag-and-drop, deadlines and time comparison.",
   "start_url": "./index.html",
   "scope": "./",

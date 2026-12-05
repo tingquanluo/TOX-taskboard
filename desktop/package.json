@@ -11,7 +11,7 @@
   },
   "build": {
     "appId": "com.tingquanluo.toxtaskboard",
-    "productName": "TOX Task Board",
+    "productName": "taskboard",
     "win": {
       "signAndEditExecutable": false,
       "target": [
@@ -19,7 +19,11 @@
         { "target": "portable", "arch": ["x64"] }
       ]
     },
+    "portable": {
+      "artifactName": "taskboard-${version}-portable.${ext}"
+    },
     "nsis": {
+      "artifactName": "taskboard-setup-${version}.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,

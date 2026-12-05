@@ -58,7 +58,7 @@ function createWindow() {
     height: 900,
     minWidth: 980,
     minHeight: 640,
-    title: 'TOX Task Board',
+    title: 'taskboard',
     backgroundColor: '#f5f7fb',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -83,6 +83,8 @@ function createWindow() {
 
   win.loadFile(path.join(__dirname, 'index.html'));
 
+  // Keep the app name in the taskbar / title bar, regardless of the page title.
+  win.on('page-title-updated', (e) => { e.preventDefault(); });
   win.on('closed', () => { win = null; });
 }
 
