@@ -1,0 +1,42 @@
+{
+  "name": "tox-taskboard",
+  "version": "1.0.0",
+  "description": "TOX Task Board - standalone four-quadrant task board",
+  "main": "main.js",
+  "author": "QL.tox / tingquanluo",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.tingquanluo.toxtaskboard",
+    "productName": "TOX Task Board",
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "28.3.3",
+    "electron-builder": "24.13.3"
+  }
+}

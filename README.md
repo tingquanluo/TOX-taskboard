@@ -22,17 +22,21 @@ Default language is **English** and the default theme is **teal** (the sixth swa
 - `index.html` — the complete task board page.
 - `database-schema.json` — the backing data table field definitions.
 
-## Running
+## Two ways to run
 
-This page is a WorkBuddy data page. It loads the WorkBuddy page SDK and writes to a specific cloud database, so **opening `index.html` as a plain local file shows a static preview only** — editing will not persist.
+### 1. Desktop app (standalone, no WorkBuddy needed)
+
+See [`desktop/README.md`](desktop/README.md). The Windows `.exe` runs on its own with no account, no cloud, and no internet — data is saved to a local JSON file. Download a ready-made build from [Releases](../../releases), or build it from the `desktop/` source with `npm install && npm run dist`.
+
+### 2. WorkBuddy data page (cloud)
+
+The root `index.html` is a WorkBuddy data page. It loads the WorkBuddy page SDK and writes to a specific cloud database, so **opening it as a plain local file shows a static preview only** — editing will not persist.
 
 To use it with live data:
 
 1. Open the page in your WorkBuddy library (the published page already contains the SDK injection).
 2. Or create a new data page in WorkBuddy, paste this HTML, and bind it to a database with the fields in `database-schema.json`.
 3. Update `DATABASE_ID` near the top of the `<script>` block if you bind a different database.
-
-If you want a fully standalone version that stores data in `localStorage` instead of the cloud, that would require replacing the `db.*` SDK calls with a local storage adapter.
 
 ## License
 
