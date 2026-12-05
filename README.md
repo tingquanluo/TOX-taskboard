@@ -23,7 +23,7 @@ Default language is **English** and the default theme is **teal** . Both can be 
 
 ## Two ways to run
 
-### 1. Desktop app (standalone, no WorkBuddy needed)
+### 1. Desktop app (standalone)
 
 See [`desktop/README.md`](desktop/README.md). The Windows `.exe` runs on its own with no account, no cloud, and no internet — data is saved to a local JSON file. Download a ready-made build from [Releases](../../releases), or build it from the `desktop/` source with `npm install && npm run dist`.
 
