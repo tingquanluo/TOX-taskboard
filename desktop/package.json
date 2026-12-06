@@ -1,6 +1,6 @@
 {
   "name": "tox-taskboard",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "description": "TOX Task Board - standalone four-quadrant task board",
   "main": "main.js",
   "author": "QL.tox / tingquanluo",

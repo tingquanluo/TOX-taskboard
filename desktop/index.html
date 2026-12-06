@@ -379,6 +379,10 @@
     <span class="set-label" data-i18n="manualSort">手动排序</span>
     <label class="switch"><input id="manualSortToggle" type="checkbox"><span class="slider"></span></label>
   </div>
+  <div class="dark-row">
+    <span class="set-label" data-i18n="autoEscalate" data-i18n-title="autoEscalateHint">临近截止自动升级</span>
+    <label class="switch"><input id="autoEscalateToggle" type="checkbox"><span class="slider"></span></label>
+  </div>
   <div class="set-group" hidden id="updateGroup">
     <div class="set-label" data-i18n="aboutVersion">版本与更新</div>
     <div class="upd-row">
@@ -396,8 +400,9 @@
     <p data-i18n-html="help2"><b>编辑：</b>点任务名、时间、预计/实际用时可直接改，离开输入框即保存；勾选框随时取消。</p>
     <p data-i18n-html="help3"><b>查找：</b>顶部搜索框按任务/时间/用时实时筛选，输入 <b>/</b> 快速聚焦，<b>Esc</b> 清空。</p>
     <p data-i18n-html="help4"><b>快捷键：</b>在底部输入框按 <b>回车</b> 添加任务；<b>Esc</b> 关闭设置面板；<b>/</b> 聚焦搜索框（输入时无效）。</p>
-    <p data-i18n-html="help5"><b>已完成：</b>勾选的任务自动收进各象限的「已完成 N 项」折叠区，可展开查看、取消勾选或删除。</p>
+    <p data-i18n-html="help5"><b>已完成：</b>勾选的任务自动收进各象限的「已完成 N 项」折叠区，有一项就收起；点一下展开查看，再点一下立即收起。展开只在本次有效，重进软件会重新收起。</p>
     <p data-i18n-html="help6"><b>截止日期：</b>卡片上的日期可直接改。未完成任务到期当天标橙、逾期标红并显示逾期天数；已完成的不提示。</p>
+    <p data-i18n-html="help10"><b>自动升级：</b>「不紧急」的任务若设了截止日期，剩余 3 天内（含逾期）会自动挪到对应的「紧急」象限——重要的去紧急重要，不重要的去紧急不重要。你手动拖过的卡片不再自动移动；此功能可在设置里关闭。</p>
     <p data-i18n-html="help7"><b>用时对比：</b>卡片下方的进度条就是计时器，显示省时或超时；只填预计用时也会显示基准。</p>
     <p data-i18n-html="help8"><b>设置：</b>语言、配色、深色模式、排序方式只保存在当前设备；任务数据按运行环境保存到云端或本机。</p>
     <p data-i18n-html="help9"><b>更新：</b>设置里的「版本与更新」可检查新版本；发现后点下载，完成后重启即自动覆盖安装。任务数据存在本机，更新不会丢。</p>
@@ -529,6 +534,12 @@
       needTask:'请先填写任务名称', adding:'添加中...', added:'已添加任务', addFail:'添加失败，请重试',
       searchPh:'搜索任务、时间…', clearSearch:'清除搜索', foundN:'找到 {n} 项', matchTasks:'匹配任务', noMatch:'没有匹配的任务',
       settings:'设置', language:'语言', theme:'面板配色', darkMode:'深色模式', manualSort:'手动排序',
+      autoEscalate:'临近截止自动升级',
+      androidNoVer:'读不到当前版本，最新为 {v}；可点「打开下载页面」',
+      androidNetFail:'连不上 GitHub，检查更新失败；可在浏览器里试试能不能打开 github.com',
+      help10:'<b>自动升级：</b>「不紧急」的任务若设了截止日期，剩余 3 天内（含逾期）会自动挪到对应的「紧急」象限——重要的去紧急重要，不重要的去紧急不重要。你手动拖过的卡片不再自动移动；此功能可在设置里关闭。', autoEscalateHint:'不紧急的任务，剩余 3 天（含逾期）时自动移到对应的紧急象限，重要的仍重要，不重要的仍不重要',
+      autoEscalateToast:'已自动升级 {n} 项临近截止的任务',
+      autoEscalateOn:'已开启：临近截止自动升级', autoEscalateOff:'已关闭：临近截止自动升级',
       prefNote:'设置仅保存在当前设备',
       aboutVersion:'版本与更新', checkUpdate:'检查更新', checking:'检查中…', downloadUpdate:'下载更新',
       downloaded:'已下载', upToDate:'已是最新版本', newVersion:'发现新版本 v{v}',
@@ -543,7 +554,7 @@
       help2:'<b>计时：</b>填了开始时间就等于“今天要做”——电脑时间到点后自动开始计时，勾选完成即停止，并记下实际用时（不可手动改）。点任务名、开始时间、预计用时可直接改。',
       help3:'<b>查找：</b>顶部搜索框按任务/时间/用时实时筛选，输入 <b>/</b> 快速聚焦，<b>Esc</b> 清空。',
       help4:'<b>快捷键：</b>在底部输入框按 <b>回车</b> 添加任务；<b>Esc</b> 关闭设置面板；<b>/</b> 聚焦搜索框（输入时无效）。',
-      help5:'<b>已完成：</b>勾选的任务自动收进各象限的「已完成 N 项」折叠区，可展开查看、取消勾选或删除。',
+      help5:'<b>已完成：</b>勾选的任务自动收进各象限的「已完成 N 项」折叠区，有一项就收起；点一下展开查看，再点一下立即收起。展开只在本次有效，重进软件会重新收起。',
       help6:'<b>截止日期：</b>卡片上的日期可直接改。未完成任务到期当天标橙、逾期标红并显示逾期天数；已完成的不提示。',
       help7:'<b>用时对比：</b>卡片下方的进度条就是计时器，显示省时或超时；只填预计用时也会显示基准。',
       help8:'<b>设置：</b>语言、配色、深色模式、排序方式只保存在当前设备；任务数据按运行环境保存到云端或本机。',
@@ -574,6 +585,12 @@
       needTask:'Please enter a task name', adding:'Adding...', added:'Task added', addFail:'Failed to add, please retry',
       searchPh:'Search tasks, time...', clearSearch:'Clear search', foundN:'{n} found', matchTasks:'Matches', noMatch:'No matching tasks',
       settings:'Settings', language:'Language', theme:'Color theme', darkMode:'Dark mode', manualSort:'Manual order',
+      autoEscalate:'Auto-escalate near deadline',
+      androidNoVer:'Could not read the current version; latest is {v}. Use “Open download page”.',
+      androidNetFail:'Could not reach GitHub. Try opening github.com in a browser to see why.',
+      help10:'<b>Auto-escalate:</b> a not-urgent task with a deadline moves to the matching urgent quadrant once 3 days or fewer remain (overdue included) — important ones go to Urgent+Important, the rest to Urgent+Not important. Cards you moved by hand are left alone; turn it off in Settings.', autoEscalateHint:'Not-urgent tasks move to the matching urgent quadrant once 3 days or fewer remain (overdue included); importance is unchanged',
+      autoEscalateToast:'Moved {n} task(s) to the urgent side — deadline is close',
+      autoEscalateOn:'Auto-escalate near deadline: on', autoEscalateOff:'Auto-escalate near deadline: off',
       prefNote:'Preferences are saved on this device only',
       aboutVersion:'Version & updates', checkUpdate:'Check for updates', checking:'Checking…', downloadUpdate:'Download',
       downloaded:'Downloaded', upToDate:'You are up to date', newVersion:'Version v{v} available',
@@ -588,7 +605,7 @@
       help2:'<b>Timer:</b> A start time means “doing it today” — when the computer clock reaches it, the task starts timing itself. Tick it done and the timer stops and records the actual time (not editable). Click the name, start time, or estimate to edit.',
       help3:'<b>Find:</b> The top search box filters by task, time, and duration in real time. Press <b>/</b> to focus it, <b>Esc</b> to clear.',
       help4:'<b>Shortcuts:</b> Press <b>Enter</b> in the bottom form to add a task; <b>Esc</b> closes settings; <b>/</b> focuses search, but is ignored while typing.',
-      help5:'<b>Completed:</b> Checked tasks are folded into a Done section in each quadrant. Expand it to review, uncheck, or delete them.',
+      help5:'<b>Completed:</b> Checked tasks collapse into a Done section in each quadrant as soon as there is one. Click to expand, click again to collapse at once. The expanded state lasts only for this session — reopening the app starts folded.',
       help6:'<b>Deadline:</b> The date on each card is editable. Open tasks turn orange on the due date and red when overdue; completed ones are not flagged.',
       help7:'<b>Time comparison:</b> the bar under each card doubles as its timer and shows time saved or exceeded against the estimate; an estimate alone is enough to show a baseline.',
       help8:'<b>Preferences:</b> Language, theme, dark mode, and sort mode are saved on this device only. Task data is saved to the cloud or to this device, depending on where the page runs.',
@@ -603,9 +620,10 @@
   var theme = 'teal';
   var dark = false;
   var manualSort = false;
+  var autoEscalate = true;
   var doneFoldOpen = {};
   var ORDER_KEY = 'taskboard_order_' + DATABASE_ID;
-  var FOLD_KEY = 'taskboard_fold_' + DATABASE_ID;
+  var FOLD_KEY_LEGACY = 'taskboard_fold_' + DATABASE_ID;
   var searchQuery = '';
   var allRows = [];
   var lastVisibleCount = 0;
@@ -638,17 +656,15 @@
   function applyManual() {
     var toggle = document.getElementById('manualSortToggle');
     if (toggle) toggle.checked = manualSort;
+    var esc = document.getElementById('autoEscalateToggle');
+    if (esc) esc.checked = autoEscalate;
   }
 
-  function loadFold() {
-    try {
-      var raw = localStorage.getItem(FOLD_KEY);
-      var o = raw ? JSON.parse(raw) : null;
-      if (o && typeof o === 'object') doneFoldOpen = o;
-    } catch (e) {}
-  }
-  function saveFold() {
-    try { localStorage.setItem(FOLD_KEY, JSON.stringify(doneFoldOpen)); } catch (e) {}
+  /* 已完成区默认折叠，展开只是「临时看一眼」：
+     状态只留在内存里，关掉或刷新就回到折叠，不写 localStorage。
+     旧版本存过的展开状态在这里清掉，免得残留。 */
+  function dropLegacyFold() {
+    try { localStorage.removeItem(FOLD_KEY_LEGACY); } catch (e) {}
   }
   function foldLabel(zone, count) {
     return t('doneFold').replace('{n}', String(count));
@@ -691,6 +707,11 @@
     for (var m = 0; m < labels.length; m++) {
       var lk = labels[m].getAttribute('data-i18n-label');
       if (typeof d[lk] === 'string') labels[m].setAttribute('label', d[lk]);
+    }
+    var titles = document.querySelectorAll('[data-i18n-title]');
+    for (var ti = 0; ti < titles.length; ti++) {
+      var tk = titles[ti].getAttribute('data-i18n-title');
+      if (typeof d[tk] === 'string') titles[ti].setAttribute('title', d[tk]);
     }
     var empties = document.querySelectorAll('[data-empty-i18n]');
     for (var n = 0; n < empties.length; n++) {
@@ -738,15 +759,16 @@
       }
       if (s.dark === true || s.dark === false) dark = s.dark;
       if (s.manualSort === true || s.manualSort === false) manualSort = s.manualSort;
+      if (s.autoEscalate === true || s.autoEscalate === false) autoEscalate = s.autoEscalate;
     } catch (e) {}
   }
   function saveSettings() {
-    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ lang: lang, theme: theme, dark: dark, manualSort: manualSort })); } catch (e) {}
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ lang: lang, theme: theme, dark: dark, manualSort: manualSort, autoEscalate: autoEscalate })); } catch (e) {}
   }
 
   loadSettings();
   saveSettings();
-  loadFold();
+  dropLegacyFold();
   applyTheme();
   applyDark();
   applyManual();
@@ -798,10 +820,25 @@
       if (manualSort) { saveOrderFromDom(); toast(t('manualOn')); }
       else { loadData(); toast(t('manualOff')); }
     });
+    var escToggle = document.getElementById('autoEscalateToggle');
+    if (escToggle) escToggle.addEventListener('change', function () {
+      autoEscalate = this.checked;
+      saveSettings();
+      toast(t(autoEscalate ? 'autoEscalateOn' : 'autoEscalateOff'));
+      if (autoEscalate) loadData();
+    });
   }
 
   /* ===== 版本与更新（仅桌面安装版；浏览器 / 云端自动隐藏） ===== */
   var UPD = window.taskboardUpdate || null;
+  /* 更新能力有三种宿主：
+     electron —— 桌面版，preload 暴露 window.taskboardUpdate，可下载并静默覆盖
+     android  —— Capacitor 壳，没有主进程，只能查版本 + 跳浏览器下载
+     none     —— 纯网页，不显示更新入口 */
+  var CAP = (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) ? window.Capacitor : null;
+  var UPD_KIND = UPD ? 'electron' : (CAP ? 'android' : 'none');
+  var UPD_REPO = 'tingquanluo/TOX-taskboard';
+  var updWarn = '';
   var updPhase = 'idle';
   var updInfo = null;
   var updFile = null;
@@ -835,14 +872,134 @@
     b.disabled = (updPhase === 'checking' || updPhase === 'downloading' || updPhase === 'installing');
     ins.classList.remove('show');
     if (updPhase === 'checking') b.textContent = updT('checking');
-    else if (updPhase === 'available') b.textContent = updT('downloadUpdate');
+    else if (updPhase === 'available') b.textContent = updT(UPD_KIND === 'android' ? 'openDownload' : 'downloadUpdate');
     else if (updPhase === 'downloading') b.textContent = updT('downloading', { p: updPct });
     else if (updPhase === 'ready') { b.textContent = updT('downloaded'); b.disabled = true; ins.classList.add('show'); }
     else if (updPhase === 'portable') b.textContent = updT('openDownload');
     else if (updPhase === 'installing') b.textContent = updT('installStarting');
     else b.textContent = updT('checkUpdate');
   }
+  /* ===== 安卓端：只查版本，下载交给浏览器 =====
+     没有主进程，装不了包；所以能力边界是「发现新版 → 把你送到下载页」。
+     版本号取原生 versionName（build.gradle），不在网页里另存一份，避免漂移。 */
+  function capPlugin(name) {
+    try {
+      var ps = CAP && CAP.Plugins;
+      return ps && ps[name] ? ps[name] : null;
+    } catch (e) { return null; }
+  }
+  function upVerParts(v) {
+    return String(v || '').replace(/^v/i, '').split(/[.\-+]/).map(function (x) {
+      return parseInt(x, 10) || 0;
+    });
+  }
+  function upVerGt(a, b) {
+    var pa = upVerParts(a), pb = upVerParts(b);
+    var n = Math.max(pa.length, pb.length);
+    for (var i = 0; i < n; i++) {
+      var x = pa[i] || 0, y = pb[i] || 0;
+      if (x > y) return true;
+      if (x < y) return false;
+    }
+    return false;
+  }
+  function updFetchLatest() {
+    var url = 'https://api.github.com/repos/' + UPD_REPO + '/releases/latest';
+    return fetch(url, { headers: { 'Accept': 'application/vnd.github+json' }, cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        if (!d || !d.tag_name) return null;
+        return {
+          tag: String(d.tag_name).replace(/^v/i, ''),
+          url: d.html_url || ('https://github.com/' + UPD_REPO + '/releases/latest')
+        };
+      });
+  }
+  function updOpenDownloadPage() {
+    // 固定指向 latest，而不是 API 返回的那个 tag 页——放久了也不会指向旧版本
+    var url = 'https://github.com/' + UPD_REPO + '/releases/latest';
+    var br = capPlugin('Browser');
+    if (br && typeof br.open === 'function') {
+      br.open({ url: url }).catch(function () { window.location.href = url; });
+    } else {
+      window.location.href = url;
+    }
+  }
+  function initAndroidUpdater() {
+    var app = capPlugin('App');
+    var p = (app && typeof app.getInfo === 'function')
+      ? Promise.resolve(app.getInfo()).catch(function () { return null; })
+      : Promise.resolve(null);
+    p.then(function (i) {
+      updInfo = { version: (i && i.version) || '' };
+      updEls.ver.innerHTML = updInfo.version
+        ? '<b>v' + updInfo.version + '</b> · Android'
+        : '<b>—</b> · Android';
+    });
+    updEls.btn.addEventListener('click', function () {
+      if (updPhase === 'available') return updOpenDownloadPage();
+      if (updPhase === 'checking') return;
+      updCheck(false);
+    });
+    setTimeout(function () { updCheck(true); }, 7000);
+  }
+  function updCheckAndroid(silent) {
+    if (!CAP) return;
+    if (updPhase === 'checking') return;
+    updPhase = 'checking';
+    if (!silent) updStatus(updT('checking'));
+    updRender();
+    var getVer = function () {
+      var cur = (updInfo && updInfo.version) || '';
+      if (cur) return Promise.resolve(cur);
+      var app = capPlugin('App');
+      if (!app || typeof app.getInfo !== 'function') return Promise.resolve('');
+      return Promise.resolve(app.getInfo())
+        .then(function (i) { return (i && i.version) || ''; })
+        .catch(function () { return ''; });
+    };
+    getVer().then(function (cur) {
+      return updFetchLatest().then(function (r) {
+        if (!r) throw new Error('empty');
+        return { cur: cur, latest: r.tag, url: r.url };
+      });
+    }).then(function (r) {
+      if (!r.cur) {
+        // 版本读不到就不猜有没有新版，直接把下载页交出去
+        updPhase = 'available';
+        updInfo = { version: '', latest: r.latest, url: r.url };
+        updStatus(updT('androidNoVer', { v: r.latest }), 'warn');
+        updRender();
+        return;
+      }
+      if (upVerGt(r.latest, r.cur)) {
+        updPhase = 'available';
+        updInfo = { version: r.cur, latest: r.latest, url: r.url };
+        updBadge(true);
+        updStatus(updT('newVersion', { v: r.latest }), 'warn');
+      } else {
+        updPhase = 'latest';
+        updBadge(false);
+        updStatus(updT('upToDate'), 'ok');
+      }
+      updRender();
+    }).catch(function (e) {
+      updPhase = 'error';
+      var m = String((e && e.message) || '');
+      try { console.warn('[任务表] 检查更新失败:', m || e); } catch (er) {}
+      if (!silent) {
+        var httpM = /^http (\d+)$/.exec(m);
+        updStatus(httpM ? updT('updateFail', { e: 'HTTP ' + httpM[1] }) : updT('androidNetFail'), 'err');
+      }
+      updRender();
+    });
+  }
   function updCheck(silent) {
+    if (UPD_KIND === 'none') return;
+    if (UPD_KIND === 'android') return updCheckAndroid(silent);
     if (!UPD) return;
     if (updPhase === 'downloading' || updPhase === 'installing') return;
     updPhase = 'checking';
@@ -912,7 +1069,7 @@
     if (UPD && UPD.openPage && updInfo) UPD.openPage(updInfo.page);
   }
   (function initUpdater() {
-    if (!UPD) return;
+    if (UPD_KIND === 'none') return;
     updEls = {
       group: document.getElementById('updateGroup'),
       ver: document.getElementById('updVer'),
@@ -923,6 +1080,7 @@
     };
     if (!updEls.group || !updEls.btn) return;
     updEls.group.hidden = false;
+    if (UPD_KIND === 'android') return initAndroidUpdater();
     UPD.info().then(function (i) {
       updEls.ver.innerHTML = '<b>v' + i.version + '</b>' + (i.portable ? ' · portable' : '');
     }).catch(function () {});
@@ -1084,6 +1242,91 @@
     if (diff <= 3) return { cls: 'due-soon', label: t('dueSoon').replace('{n}', String(diff)) };
     return { cls: '', label: '' };
   }
+
+  /* ===== 临近截止自动升级 =====
+     不紧急重要 → 紧急重要，不紧急不重要 → 紧急不重要：只动“紧急”这一维，
+     重要性保持不变。仅在任务进入剩余 3 天窗口时自动移动一次；一旦用户
+     手动改过某张卡的象限，就记下“已由人处理”，此后不再插手。 */
+  var ESC_KEY = 'taskboard_esc_' + DATABASE_ID;
+  var escBusy = false;
+
+  function loadEsc() {
+    try {
+      var m = JSON.parse(localStorage.getItem(ESC_KEY) || '{}');
+      return m && typeof m === 'object' ? m : {};
+    } catch (e) { return {}; }
+  }
+  function saveEsc(m) {
+    try { localStorage.setItem(ESC_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+  function escMark(rid) {
+    if (!rid) return;
+    var m = loadEsc();
+    m[String(rid)] = 1;
+    saveEsc(m);
+  }
+  function escTarget(zone) {
+    if (zone === '不紧急重要') return '紧急重要';
+    if (zone === '不紧急不重要') return '紧急不重要';
+    return '';
+  }
+  function escCandidates(rows) {
+    var handled = loadEsc();
+    var today = todayStr();
+    var out = [];
+    for (var i = 0; i < (rows || []).length; i++) {
+      var row = rows[i];
+      if (!row || row['完成']) continue;
+      var to = escTarget(row['象限']);
+      if (!to) continue;
+      var raw = datePart(row['截止日期']);
+      if (!raw) continue;
+      var diff = dayDiff(raw, today);
+      if (diff === null || diff > 3) continue;
+      if (handled[String(row._id)]) continue;
+      out.push({ rid: row._id, to: to, name: String(row['任务'] || ''), diff: diff });
+    }
+    return out;
+  }
+  function runEscalations(list) {
+    if (!list.length || escBusy) return;
+    escBusy = true;
+    var moved = 0;
+    // 串行写回：本地存储是“读全量→改→写全量”，并发会互相覆盖
+    function step(i) {
+      if (i >= list.length) {
+        escBusy = false;
+        if (moved) toast(t('autoEscalateToast').replace('{n}', String(moved)));
+        loadData();
+        return;
+      }
+      var it = list[i];
+      var p;
+      try {
+        p = db.updateRecord({
+          databaseId: DATABASE_ID,
+          recordId: it.rid,
+          properties: { '象限': { select: it.to } }
+        });
+      } catch (err) {
+        console.error('[任务表] 自动升级异常:', err);
+        p = Promise.resolve();
+      }
+      p.then(function () {
+        escMark(it.rid);
+        moved++;
+      }).catch(function (err) {
+        console.error('[任务表] 自动升级失败:', err);
+      }).then(function () { step(i + 1); });
+    }
+    step(0);
+  }
+  // 每分钟扫一遍：跨零点后也能升级，不用等下次重开
+  setInterval(function () {
+    if (!autoEscalate || escBusy) return;
+    var list = escCandidates(allRows);
+    if (list.length) runEscalations(list);
+  }, 60000);
 
   /* universal adapter: db is always available */
 
@@ -1283,6 +1526,10 @@
 
   function renderData(rows) {
     allRows = (rows || []).slice();
+    if (autoEscalate && !escBusy) {
+      var escList = escCandidates(allRows);
+      if (escList.length) { runEscalations(escList); return; }
+    }
     // 旧任务用时是文本（如"1小时"）：首次自动换算成分钟写回隐藏字段，基于全量数据，不受搜索影响
     for (var mg = 0; mg < allRows.length; mg++) {
       var mrow = allRows[mg];
@@ -1481,6 +1728,7 @@
   }
 
   function saveZone(rid, zone) {
+    escMark(rid); // 手动调过象限＝由人接管，之后不再自动移动
     var properties = {};
     properties['象限'] = { select: zone };
     try {
@@ -1607,19 +1855,20 @@
   });
 
   quad.addEventListener('click', function (e) {
+    // 折叠头里套着 span，点文字/箭头时 e.target 不是按钮本身，得往上找
     var btn = e.target;
-    if (btn && btn.classList && btn.classList.contains('done-fold-head')) {
-      var fold = btn.closest('.done-fold');
+    var head = (btn && btn.closest) ? btn.closest('.done-fold-head') : null;
+    if (head) {
+      var fold = head.closest('.done-fold');
       if (!fold) return;
       var zoneKey = fold.getAttribute('data-fold-zone');
       var body = fold.querySelector('.done-fold-body');
       var arrow = fold.querySelector('.fold-arrow');
-      var opening = !doneFoldOpen[zoneKey];
+      // 以「现在可不可见」为准，而不是反推上次记的标志位
+      var opening = !!body && body.style.display === 'none';
       doneFoldOpen[zoneKey] = opening;
-      saveFold();
       if (body) body.style.display = opening ? '' : 'none';
       if (arrow) arrow.textContent = opening ? '▾' : '▸';
-      toast(t(opening ? 'foldToggledOn' : 'foldToggledOff'));
       return;
     }
     if (!btn || !btn.classList || !btn.classList.contains('del')) return;
@@ -1716,11 +1965,31 @@
 })();
 </script>
 <script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').catch(function () {});
-  });
-}
+(function () {
+  // 原生壳（Capacitor）里页面是随 apk 一起换的，Service Worker 只会让旧缓存
+  // 盖住新页面——升级后反而看不到新功能。这里直接注销并清掉缓存。
+  var native = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+  if (native) {
+    try {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (rs) {
+          for (var i = 0; i < rs.length; i++) rs[i].unregister();
+        }).catch(function () {});
+      }
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (ks) {
+          for (var i = 0; i < ks.length; i++) caches.delete(ks[i]);
+        }).catch(function () {});
+      }
+    } catch (e) {}
+    return;
+  }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+})();
 </script>
 </body>
 </html>
